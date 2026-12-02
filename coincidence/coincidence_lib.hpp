@@ -12,6 +12,8 @@
 #include <utility>
 #include <vector>
 
+#include "mlr_peak_finder.hpp"
+
 class TChain;
 
 inline constexpr std::int64_t SAMPLE_PERIOD_NS = 16;
@@ -66,6 +68,13 @@ struct WaveformSummaryRecord {
     std::size_t multiplicity = 1;
 };
 
+// Peak finder used by WaveformAnalyzer::findPeak, chosen in the INI file:
+//   [peak_finder]
+//   algorithm = legacy   smoothed local maxima (default, unchanged)
+//   algorithm = mlr      multiple linear regression, arXiv:2304.12441
+//                        (mlr_peak_finder.hpp; needs mlr_template per channel)
+enum class PeakAlgorithm { Legacy, Mlr };
+
 struct PeakSearchResult {
     bool found = false;
     int tick = -1;
@@ -104,6 +113,17 @@ public:
     // Set with an optional [peak_finder] section in the INI file.
     double minimumPeakHeightAdc() const { return minimum_peak_height_adc_; }
     double minimumPeakHeightSigma() const { return minimum_peak_height_sigma_; }
+    PeakAlgorithm peakAlgorithm() const { return peak_algorithm_; }
+    const mlr::Config &mlrConfig() const { return mlr_config_; }
+    // Template of a channel for algorithm = mlr; throws if none was configured.
+    const mlr::PulseTemplate &mlrTemplate(unsigned int channel) const;
+    // Full MLR fit of a waveform (baseline = noise median, sigma = noise RMS);
+    // works whatever the selected algorithm, given a template for the channel.
+    mlr::Fit mlrFit(const std::vector<short> &waveform, unsigned int channel) const;
+    // One-line description of the peak finder and its thresholds, for summaries.
+    std::string peakFinderDescription() const;
+    // Cut-summary line: unchanged text for legacy, "Peak finder: ..." for mlr.
+    std::string significantPeakDescription() const;
     int pulseStart(const std::vector<short> &waveform, unsigned int channel) const;
     // Baseline-subtracted prompt charge divided by the total signal charge.
     double fprompt(const std::vector<short> &waveform, unsigned int channel) const;
@@ -123,6 +143,18 @@ private:
     std::unordered_map<unsigned int, Intervals> intervals_;
     double minimum_peak_height_adc_;
     double minimum_peak_height_sigma_;
+    PeakAlgorithm peak_algorithm_ = PeakAlgorithm::Legacy;
+    mlr::Config mlr_config_;
+    std::unordered_map<unsigned int, mlr::PulseTemplate> mlr_templates_;
+
+    PeakSearchResult findPeakLegacy(const std::vector<short> &waveform, unsigned int channel) const;
+    PeakSearchResult findPeakMlr(const std::vector<short> &waveform, unsigned int channel) const;
+    void flagOutsideSignal(
+        PeakSearchResult &result,
+        const std::vector<int> &ticks,
+        const std::vector<short> &waveform,
+        unsigned int channel
+    ) const;
 
     std::pair<int, int> checkedRegion(
         const std::vector<short> &waveform,

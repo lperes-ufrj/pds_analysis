@@ -231,3 +231,77 @@ window boundaries, multiple peaks, selected statistics/plots, empty populations,
 missing input branches, missing channel configuration, inclusive raw-ADC
 saturation boundaries, custom saturation thresholds, single/multiple channel
 filters, skipped channels without configuration, and invalid option values.
+
+# MLR peak finder (multiple linear regression)
+
+`WaveformAnalyzer::findPeak` can use the pulse finder of W. Schmailzl et al.,
+*SiPM Signal Processing via Multiple Linear Regression*,
+[arXiv:2304.12441](https://arxiv.org/abs/2304.12441), instead of the smoothed
+local maxima. Select it in the interval INI:
+
+```ini
+[peak_finder]
+algorithm = mlr          ; legacy (default) | mlr
+[channel_2080]
+...
+mlr_template = mlr_templates/template_2080.txt   ; relative to the INI file
+```
+
+`waveform_intervals_mlr.ini` is `waveform_intervals.ini` with this section, the
+default MLR settings and a template for every channel. Use it with `--config`
+in `plot_wfs_coincidence`, `only_selection` or `run_peak_finder`, or with
+`INTERVALS=coincidence/waveform_intervals_mlr.ini` in a pipeline cut set (the
+sample tag gets `_iv-mlr`). `run_coincidence` ignores the peak finder. With the
+default INI nothing changes.
+
+The model of a waveform is an offset plus scaled, shifted copies of one pulse
+template (paper eqs. 2.6-2.9):
+
+    f(n) = x0 + sum_j x_j p[n - v_j + s]
+
+| symbol | meaning | units, typical value |
+|---|---|---|
+| `n` | sample index | tick of 16 ns, 0-1023 |
+| `f(n)` | model of `adc[n] - b` | ADC |
+| `b` | noise median of the waveform (as legacy) | ADC, ~2380 for M8 |
+| `p[k]` | pulse template, `max|p| = 1` | dimensionless, K ~ 1030 ticks |
+| `s` | template peak index, `argmax|p|` | ticks, 13-36 depending on channel |
+| `v_j` | peak tick of pulse j | ticks |
+| `x_j` | amplitude of pulse j, its own peak height | ADC |
+| `x0` | offset left after baseline subtraction | ADC, ~0 |
+
+For fixed `v` the amplitudes are linear least squares, solved through the
+normal equations `A^T A x = A^T y` (paper eq. 3.1) with a Cholesky
+factorisation. Pulses are found by z-score peak detection on the waveform and
+then on the residual `y - A x`, filtered by amplitude and moved by a position
+optimiser (paper Fig. 4). A pile-up pulse on the tail of the main pulse is
+therefore found in the residual once the main pulse is modelled, and its
+amplitude is its own, not its height above the baseline.
+
+A fitted pulse is a significant peak when `x_j >= max(min_height_adc,
+min_height_sigma * noise RMS)` (500 ADC and 10 by default, as in the legacy
+finder). The primary peak and the two outside-signal flags are defined as
+before, so every program and CSV keeps its format.
+
+Templates: `make_mlr_templates.py` normalises the per-channel mean waveform
+(`channel_<CH>_*.csv`) of a selected sample. `mlr_templates/` holds the run
+039510 (0 kV) means of 28 channels (2020, 2030, 2031 and 2041 borrow a
+neighbour, see the INI) and `mlr_templates/run041523_292kV/` the M7/M8 means
+at 292 kV. The shape changes with the drift field (up to 9 % of the peak for
+M8 between 0 and 292 kV), so for a field scan the run's own template is the
+better choice; `pds.mlr_peak_finder.learn_template` implements the paper's
+pulse-shape recognition (section 2.4) to learn it from the waveforms.
+
+Code:
+
+| file | content |
+|---|---|
+| `mlr_peak_finder.hpp/.cpp` | C++ implementation (no ROOT), used by `WaveformAnalyzer` |
+| `../pds/mlr_peak_finder.py` | Python reference, same steps, plus `learn_template` |
+| `../pds/legacy_peak_finder.py` | Python port of the legacy finder |
+| `tests/test_mlr_peak_finder.cpp` | `make -C coincidence test-mlr-peak-finder` |
+| `tests/compare_cpp_python.py` | checks that the C++ and Python results agree |
+| `peak_finder_comparison/` | comparison of the two finders, see its README |
+
+The C++ finder takes about 60 us per waveform against 8 us for the legacy one
+(single core).

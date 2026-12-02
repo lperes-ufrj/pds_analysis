@@ -80,8 +80,9 @@ void printUsage(const char *program)
         << "  --channel CH      Analyze only CH; repeat for more channels (default: all)\n"
         << "  --saturation-adc N  Reject any waveform with raw ADC >= N (default: 16383)\n"
         << "  -h, --help        Show this help\n\n"
-        << "Uses PEAK_SMOOTHING_WINDOW = 10 from coincidence_lib.cpp; the\n"
-        << "existing inclusive window contains 11 samples away from edges.\n";
+        << "Uses WaveformAnalyzer::findPeak with the algorithm of the [peak_finder]\n"
+        << "section of the INI (legacy: PEAK_SMOOTHING_WINDOW = 10, i.e. 11 samples\n"
+        << "away from edges; mlr: waveform_intervals_mlr.ini, arXiv:2304.12441).\n";
 }
 
 unsigned int parseUnsigned(const std::string &text, const std::string &option)
@@ -277,7 +278,7 @@ ScanResult scanWaveforms(
         });
         PeakSearchResult peak;
         try {
-            // The shared implementation retains PEAK_SMOOTHING_WINDOW = 10.
+            // Legacy or MLR finder, as selected by the INI [peak_finder] section.
             // Saturated ADC samples are rejected before peak finding.
             if (!saturated) peak = analyzer.findPeak(*adc, channel);
         } catch (const std::exception &error) {
@@ -334,8 +335,10 @@ void writeSummary(
     if (options.channels.empty()) output << " all";
     else for (const auto channel : options.channels) output << ' ' << channel;
     output << '\n'
-           << "Peak finder: WaveformAnalyzer::findPeak, PEAK_SMOOTHING_WINDOW = 10\n"
-           << "Smoothing: inclusive +/-5 samples (11 interior samples), truncated at edges\n"
+           << (analyzer.peakAlgorithm() == PeakAlgorithm::Legacy
+                   ? std::string("Peak finder: WaveformAnalyzer::findPeak, PEAK_SMOOTHING_WINDOW = 10\n")
+                       + "Smoothing: inclusive +/-5 samples (11 interior samples), truncated at edges\n"
+                   : "Peak finder: WaveformAnalyzer::findPeak, " + analyzer.peakFinderDescription() + "\n")
            << "Peak height threshold: max(" << analyzer.minimumPeakHeightAdc()
            << " ADC, " << analyzer.minimumPeakHeightSigma()
            << " * noise population standard deviation)\n"

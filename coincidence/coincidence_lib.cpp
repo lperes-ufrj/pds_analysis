@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <filesystem>
 #include <fstream>
 #include <iomanip>
 #include <limits>
@@ -93,13 +94,51 @@ WaveformAnalyzer::WaveformAnalyzer(const std::string &ini_file)
         const std::string value = trimIntervalLine(line.substr(equals + 1));
 
         if (in_peak_finder_section) {
+            if (name == "algorithm") {
+                if (value == "legacy") peak_algorithm_ = PeakAlgorithm::Legacy;
+                else if (value == "mlr") peak_algorithm_ = PeakAlgorithm::Mlr;
+                else throw std::runtime_error("Unknown [peak_finder] algorithm (legacy|mlr): " + value);
+                continue;
+            }
+            if (name == "mlr_optimizer") {
+                if (value == "local") mlr_config_.paper_optimizer = false;
+                else if (value == "paper") mlr_config_.paper_optimizer = true;
+                else throw std::runtime_error("Unknown mlr_optimizer (local|paper): " + value);
+                continue;
+            }
             const double number = std::stod(value);
             if (!std::isfinite(number) || number < 0.0) {
                 throw std::runtime_error("Invalid [peak_finder] value in config: " + line);
             }
+            const auto integer = [&]() {
+                if (number != std::floor(number) || number > 1e6) {
+                    throw std::runtime_error("[peak_finder] " + name + " must be an integer: " + value);
+                }
+                return static_cast<int>(number);
+            };
             if (name == "min_height_adc") minimum_peak_height_adc_ = number;
             else if (name == "min_height_sigma") minimum_peak_height_sigma_ = number;
+            else if (name == "mlr_lag") mlr_config_.lag = std::max(1, integer());
+            else if (name == "mlr_z_threshold") mlr_config_.z_threshold = number;
+            else if (name == "mlr_influence") mlr_config_.influence = std::min(1.0, number);
+            else if (name == "mlr_adaptive_std") mlr_config_.adaptive_std = integer() != 0;
+            else if (name == "mlr_pulse_filter_adc") mlr_config_.pulse_filter_adc = number;
+            else if (name == "mlr_pulse_filter_sigma") mlr_config_.pulse_filter_sigma = number;
+            else if (name == "mlr_opt_left") mlr_config_.opt_left = integer();
+            else if (name == "mlr_opt_right") mlr_config_.opt_right = integer();
+            else if (name == "mlr_max_shift") mlr_config_.max_shift = integer();
+            else if (name == "mlr_restarts") mlr_config_.n_restarts = integer();
+            else if (name == "mlr_inner_iterations") mlr_config_.n_inner = integer();
+            else if (name == "mlr_min_separation") mlr_config_.min_separation = std::max(1, integer());
             else throw std::runtime_error("Unknown [peak_finder] key in config: " + name);
+            continue;
+        }
+
+        if (name == "mlr_template") {
+            // Relative paths are relative to the INI file.
+            std::filesystem::path path(value);
+            if (path.is_relative()) path = std::filesystem::path(ini_file).parent_path() / path;
+            mlr_templates_[current_channel] = mlr::PulseTemplate::load(path.string());
             continue;
         }
 
@@ -255,6 +294,136 @@ double WaveformAnalyzer::postSignalAmplitude(
 }
 
 PeakSearchResult WaveformAnalyzer::findPeak(
+    const std::vector<short> &waveform,
+    unsigned int channel
+) const
+{
+    return peak_algorithm_ == PeakAlgorithm::Mlr
+        ? findPeakMlr(waveform, channel)
+        : findPeakLegacy(waveform, channel);
+}
+
+void WaveformAnalyzer::flagOutsideSignal(
+    PeakSearchResult &result,
+    const std::vector<int> &ticks,
+    const std::vector<short> &waveform,
+    unsigned int channel
+) const
+{
+    // Ordinary variables keep this lambda capture compatible with ROOT 6.28's
+    // C++17 interpreter (capturing structured bindings requires C++20).
+    const auto signal_region = checkedRegion(waveform, channel, "signal");
+    const int signal_start = signal_region.first;
+    const int signal_stop = signal_region.second;
+    const auto outside_signal = [signal_start, signal_stop](int tick) {
+        return tick < signal_start || tick >= signal_stop;
+    };
+    result.primary_outside_signal_region = outside_signal(result.tick);
+    if (!result.primary_outside_signal_region) {
+        const int primary_tick = result.tick;
+        result.additional_outside_signal_region = std::any_of(
+            ticks.begin(), ticks.end(),
+            [&](int tick) { return tick != primary_tick && outside_signal(tick); }
+        );
+    }
+}
+
+const mlr::PulseTemplate &WaveformAnalyzer::mlrTemplate(unsigned int channel) const
+{
+    const auto found = mlr_templates_.find(channel);
+    if (found == mlr_templates_.end()) {
+        throw std::runtime_error(
+            "Missing mlr_template for channel " + std::to_string(channel)
+            + " (needed by [peak_finder] algorithm = mlr)"
+        );
+    }
+    return found->second;
+}
+
+mlr::Fit WaveformAnalyzer::mlrFit(
+    const std::vector<short> &waveform,
+    unsigned int channel
+) const
+{
+    const mlr::PulseTemplate &pulse = mlrTemplate(channel);
+    const double waveform_baseline = noiseBaseline(waveform, channel);
+    std::vector<double> y(waveform.size());
+    for (std::size_t tick = 0; tick < waveform.size(); ++tick) {
+        y[tick] = static_cast<double>(waveform[tick]) - waveform_baseline;
+    }
+    return mlr::fitWaveform(y, pulse, noiseRms(waveform, channel), mlr_config_);
+}
+
+// Multiple-linear-regression finder (arXiv:2304.12441).  A fitted pulse j is
+// significant when its amplitude x_j (ADC, its own peak height above the
+// offset) satisfies x_j >= max(min_height_adc, min_height_sigma * noise RMS);
+// its tick is the fitted peak position v_j.  The primary is the significant
+// pulse with the largest x_j; the outside flags are those of the legacy finder.
+PeakSearchResult WaveformAnalyzer::findPeakMlr(
+    const std::vector<short> &waveform,
+    unsigned int channel
+) const
+{
+    PeakSearchResult result;
+    if (waveform.size() < 3) return result;
+    const double minimum_height = std::max(
+        minimum_peak_height_adc_,
+        minimum_peak_height_sigma_ * noiseRms(waveform, channel)
+    );
+    const mlr::Fit fit = mlrFit(waveform, channel);
+
+    std::vector<int> ticks;
+    for (std::size_t j = 0; j < fit.positions.size(); ++j) {
+        if (fit.amplitudes[j] < minimum_height) continue;
+        ticks.push_back(fit.positions[j]);
+        if (!result.found || fit.amplitudes[j] > result.amplitude) {
+            result.found = true;
+            result.tick = fit.positions[j];
+            result.amplitude = fit.amplitudes[j];
+        }
+    }
+    result.peak_count = ticks.size();
+    if (result.found) flagOutsideSignal(result, ticks, waveform, channel);
+    return result;
+}
+
+std::string WaveformAnalyzer::peakFinderDescription() const
+{
+    std::ostringstream text;
+    if (peak_algorithm_ == PeakAlgorithm::Legacy) {
+        text << "legacy: local maxima of the " << (2 * (PEAK_SMOOTHING_WINDOW / 2) + 1)
+             << "-tick moving average; significant peak: smoothed height >= max("
+             << minimum_peak_height_adc_ << " ADC, " << minimum_peak_height_sigma_
+             << " * noise RMS)";
+    } else {
+        const mlr::Config &c = mlr_config_;
+        text << "mlr (multiple linear regression, arXiv:2304.12441, per-channel templates); "
+             << "significant peak: fitted pulse amplitude >= max("
+             << minimum_peak_height_adc_ << " ADC, " << minimum_peak_height_sigma_
+             << " * noise RMS); lag=" << c.lag << " z=" << c.z_threshold
+             << " influence=" << c.influence << " adaptive_std=" << c.adaptive_std
+             << " pulse_filter=max(" << c.pulse_filter_adc << " ADC, "
+             << c.pulse_filter_sigma << " * noise RMS) window=[-" << c.opt_left << ",+"
+             << c.opt_right << "] max_shift=" << c.max_shift << " restarts=" << c.n_restarts
+             << " inner=" << c.n_inner << " min_separation=" << c.min_separation
+             << " optimizer=" << (c.paper_optimizer ? "paper" : "local");
+    }
+    return text.str();
+}
+
+std::string WaveformAnalyzer::significantPeakDescription() const
+{
+    std::ostringstream text;
+    if (peak_algorithm_ == PeakAlgorithm::Legacy) {
+        text << "Significant peak: smoothed height >= max(" << minimum_peak_height_adc_
+             << " ADC, " << minimum_peak_height_sigma_ << " * noise RMS)";
+    } else {
+        text << "Peak finder: " << peakFinderDescription();
+    }
+    return text.str();
+}
+
+PeakSearchResult WaveformAnalyzer::findPeakLegacy(
     const std::vector<short> &waveform,
     unsigned int channel
 ) const

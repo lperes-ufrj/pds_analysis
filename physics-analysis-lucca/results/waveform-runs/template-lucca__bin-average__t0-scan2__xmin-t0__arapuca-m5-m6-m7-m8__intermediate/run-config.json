@@ -1,0 +1,68 @@
+{
+  "argv": [
+    "--arapuca-m8",
+    "--arapuca-m6",
+    "--arapuca-m5",
+    "--arapuca-m7",
+    "--t0-scan2",
+    "--intermediate"
+  ],
+  "mode": "batch",
+  "modules": [
+    "M5",
+    "M6",
+    "M7",
+    "M8"
+  ],
+  "all_modules": false,
+  "field_kv": null,
+  "template": "lucca",
+  "binning": "average",
+  "t0_mode": "scan2",
+  "xmin": "t0",
+  "xmax_us": null,
+  "tau_fast": 6,
+  "intermediate": true,
+  "xscale": "linear",
+  "yscale": "log",
+  "module_argv": {
+    "M5": [
+      "--arapuca-m8",
+      "--arapuca-m6",
+      "--arapuca-m5",
+      "--arapuca-m7",
+      "--t0-scan2",
+      "--intermediate"
+    ],
+    "M6": [
+      "--arapuca-m8",
+      "--arapuca-m6",
+      "--arapuca-m5",
+      "--arapuca-m7",
+      "--t0-scan2",
+      "--intermediate"
+    ],
+    "M7": [
+      "--arapuca-m8",
+      "--arapuca-m6",
+      "--arapuca-m5",
+      "--arapuca-m7",
+      "--t0-scan2",
+      "--intermediate"
+    ],
+    "M8": [
+      "--arapuca-m8",
+      "--arapuca-m6",
+      "--arapuca-m5",
+      "--arapuca-m7",
+      "--t0-scan2",
+      "--intermediate"
+    ]
+  },
+  "module_mode": {
+    "M5": "batch",
+    "M6": "batch",
+    "M7": "batch",
+    "M8": "batch"
+  }
+}

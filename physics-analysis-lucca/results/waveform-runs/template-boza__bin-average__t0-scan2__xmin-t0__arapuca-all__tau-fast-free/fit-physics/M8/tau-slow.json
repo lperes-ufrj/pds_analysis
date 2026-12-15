@@ -1,0 +1,77 @@
+{
+  "parameters": {
+    "alpha_us_inv": {
+      "value": 0.7284359401311506,
+      "uncertainty": 0.0035274207063009937,
+      "p16": 0.7247271058194447,
+      "p84": 0.7318523161703087
+    },
+    "beta_us_inv": {
+      "value": 0.12118061328481926,
+      "uncertainty": 0.0038986298106575795,
+      "p16": 0.11768862184355407,
+      "p84": 0.12519861579783748
+    },
+    "kappa_E_kV_cm": {
+      "value": 0.12425662385558957,
+      "uncertainty": 0.01871630150842939,
+      "p16": 0.10710587158601435,
+      "p84": 0.14349460969057032
+    }
+  },
+  "parameter_order": [
+    "alpha_us_inv",
+    "beta_us_inv",
+    "kappa_E_kV_cm"
+  ],
+  "covariance": [
+    [
+      1.2442696839241e-05,
+      -5.213098992696521e-06,
+      4.833388855078814e-05
+    ],
+    [
+      -5.213098992696521e-06,
+      1.5199314400547954e-05,
+      2.1867440253469977e-05
+    ],
+    [
+      4.833388855078814e-05,
+      2.1867440253469977e-05,
+      0.0003502999421544362
+    ]
+  ],
+  "source": "/Users/luccalp/Documents/phd/pds_analysis/physics-analysis-lucca/results/waveform-runs/template-boza__bin-average__t0-scan2__xmin-t0__arapuca-all__tau-fast-free/M8",
+  "requested_resamples": 2000,
+  "assumption": "Field measurements are independent conditional on the waveform setup.",
+  "lifetime_fields_kV_cm": [
+    0.0,
+    0.028571429,
+    0.057142857,
+    0.085714286,
+    0.11428571,
+    0.14285714,
+    0.17142857,
+    0.2,
+    0.22857143,
+    0.25714286,
+    0.28571429,
+    0.31428571,
+    0.34285714,
+    0.37142857,
+    0.4,
+    0.42857143,
+    0.44,
+    0.44485714,
+    0.58571429,
+    0.68571429,
+    0.77142857,
+    0.83428571
+  ],
+  "saved_fields": 22,
+  "interactive": false,
+  "chi2": 10.515741548926444,
+  "ndof": 19,
+  "chi2_ndof": 0.5534600815224444,
+  "accepted_resamples": 2000
+}

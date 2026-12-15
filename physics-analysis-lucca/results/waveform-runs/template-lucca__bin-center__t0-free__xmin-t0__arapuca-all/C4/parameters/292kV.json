@@ -1,0 +1,26 @@
+{
+  "module": "C4",
+  "voltage_kV": 292,
+  "template_family": "lucca",
+  "template_run": "041535",
+  "template_arrays": [
+    1,
+    2
+  ],
+  "field_kV_cm": 0.8342857142857143,
+  "xmin_us": 0.9976516135805835,
+  "xmax_us": 4.5,
+  "t0_us": 0.9976516135805833,
+  "tau_fast_us": 0.006,
+  "parameters": {
+    "t0": 0.9976516135805833,
+    "Aslow": 0.8474267890679066,
+    "Afast": 88.25488075410603,
+    "tau_slow": 1.1901755229358675
+  },
+  "parameter_errors": {},
+  "parameter_covariance": null,
+  "chi2": 3560.0671593550737,
+  "ndof": 215,
+  "valid_minimum": true
+}

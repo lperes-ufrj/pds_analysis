@@ -1,0 +1,38 @@
+{
+  "name": "rise",
+  "model": "Afast*(exp(-(t-t0)/tau_fast) - exp(-(t-t0/tau_rise))) + Aslow*exp(-(t-t0)/tau_slow)",
+  "extra": {
+    "tau_rise": [
+      100.0,
+      0.0,
+      10000.0,
+      false
+    ]
+  },
+  "equations": {
+    "I_fast": "Afast*(tau_fast-tau_rise)",
+    "I_slow": "Aslow*tau_slow",
+    "I_int": "",
+    "f_prompt": "I_fast/(I_fast+I_slow)"
+  },
+  "settings": {
+    "modules": [
+      "M8"
+    ],
+    "template": "lucca",
+    "binning": "average",
+    "t0_mode": "free",
+    "xscale": "linear",
+    "yscale": "log",
+    "field": null,
+    "xmin": 0.25,
+    "xmax": null,
+    "fast": 6,
+    "free": false,
+    "interactive": true
+  },
+  "modules": [
+    "M8"
+  ],
+  "stopped": true
+}

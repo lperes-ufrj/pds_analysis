@@ -1,0 +1,46 @@
+{
+  "argv": [
+    "--arapuca-m8",
+    "--field-kv",
+    "0",
+    "--xmin",
+    "0.8",
+    "--rising",
+    "--baseline",
+    "--interactive"
+  ],
+  "mode": "interactive",
+  "modules": [
+    "M8"
+  ],
+  "all_modules": false,
+  "field_kv": 0.0,
+  "template": "lucca",
+  "binning": "average",
+  "t0_mode": "free",
+  "xmin": 0.8,
+  "xmax_us": null,
+  "tau_fast": "free",
+  "intermediate": false,
+  "baseline": true,
+  "baseline_method": "pretrigger-3sem",
+  "rising": true,
+  "rise_model": "formation-factor",
+  "xscale": "linear",
+  "yscale": "log",
+  "module_argv": {
+    "M8": [
+      "--arapuca-m8",
+      "--field-kv",
+      "0",
+      "--xmin",
+      "0.8",
+      "--rising",
+      "--baseline",
+      "--interactive"
+    ]
+  },
+  "module_mode": {
+    "M8": "interactive"
+  }
+}

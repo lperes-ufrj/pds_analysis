@@ -1,0 +1,74 @@
+{
+  "argv": [
+    "--arapuca-all",
+    "--t0-scan2",
+    "--bin-center"
+  ],
+  "mode": "batch",
+  "modules": [
+    "C1",
+    "C2",
+    "C4",
+    "M5",
+    "M6",
+    "M7",
+    "M8"
+  ],
+  "all_modules": true,
+  "field_kv": null,
+  "template": "lucca",
+  "binning": "center",
+  "t0_mode": "scan2",
+  "xmin": "t0",
+  "xmax_us": null,
+  "tau_fast": 6,
+  "intermediate": false,
+  "xscale": "linear",
+  "yscale": "log",
+  "module_argv": {
+    "C1": [
+      "--arapuca-all",
+      "--t0-scan2",
+      "--bin-center"
+    ],
+    "C2": [
+      "--arapuca-all",
+      "--t0-scan2",
+      "--bin-center"
+    ],
+    "C4": [
+      "--arapuca-all",
+      "--t0-scan2",
+      "--bin-center"
+    ],
+    "M5": [
+      "--arapuca-all",
+      "--t0-scan2",
+      "--bin-center"
+    ],
+    "M6": [
+      "--arapuca-all",
+      "--t0-scan2",
+      "--bin-center"
+    ],
+    "M7": [
+      "--arapuca-all",
+      "--t0-scan2",
+      "--bin-center"
+    ],
+    "M8": [
+      "--arapuca-all",
+      "--t0-scan2",
+      "--bin-center"
+    ]
+  },
+  "module_mode": {
+    "C1": "batch",
+    "C2": "batch",
+    "C4": "batch",
+    "M5": "batch",
+    "M6": "batch",
+    "M7": "batch",
+    "M8": "batch"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "module": "M8",
+  "voltage_kV": 0.0,
+  "field_kV_cm": 0.0,
+  "xmin_us": 0.9352667252391492,
+  "xmax_us": 4.5,
+  "t0_us": 0.9800411539750333,
+  "tau_fast_us": 0.006,
+  "parameters": {
+    "t0": 0.9800411539750333,
+    "Aslow": 0.8963064239434602,
+    "Afast": 69.17071446977377,
+    "tau_slow": 1.5400434350462424
+  },
+  "parameter_errors": {
+    "t0": 0.0008796204682329778,
+    "Aslow": 0.005208010807597363,
+    "Afast": 0.5352498677696929,
+    "tau_slow": 0.007983267605636057
+  },
+  "chi2": 67.21587168002819,
+  "ndof": 219,
+  "valid_minimum": true,
+  "reported_chi2_window": "all",
+  "reported_chi2": 67.21587168002813,
+  "reported_ndof": 219
+}

@@ -1,0 +1,240 @@
+{
+  "C1": {
+    "fields": 7,
+    "arrays": [
+      1,
+      2
+    ],
+    "waveform_source": "Archived seven-field fits",
+    "families": {
+      "lucca": {
+        "run": "041532",
+        "kernel": "fit_kernel.npy",
+        "templates": [
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/C1/041532/templates/template_41532_C1_1.txt",
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/C1/041532/templates/template_41532_C1_2.txt"
+        ]
+      },
+      "waffles": {
+        "run": "042228",
+        "kernel": "kernel-waffles.npy",
+        "templates": [
+          "/Users/luccalp/Documents/phd/pds_analysis/reference/large_pulse_templates/template_42228_C1_1.txt",
+          "/Users/luccalp/Documents/phd/pds_analysis/reference/large_pulse_templates/template_42228_C1_2.txt"
+        ]
+      },
+      "boza": {
+        "run": "099999",
+        "kernel": "kernel-boza.npy",
+        "templates": [
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/templates_spe_jacob/template_99999_C1_1.txt",
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/templates_spe_jacob/template_99999_C1_2.txt"
+        ]
+      }
+    }
+  },
+  "C2": {
+    "fields": 7,
+    "arrays": [
+      1,
+      2
+    ],
+    "waveform_source": "Archived seven-field fits",
+    "families": {
+      "lucca": {
+        "run": "041533",
+        "kernel": "fit_kernel.npy",
+        "templates": [
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/C2/041533/templates/template_41533_C2_1.txt",
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/C2/041533/templates/template_41533_C2_2.txt"
+        ]
+      },
+      "waffles": {
+        "run": "041519",
+        "kernel": "kernel-waffles.npy",
+        "templates": [
+          "/Users/luccalp/Documents/phd/pds_analysis/reference/large_pulse_templates/template_41519_C2_1.txt",
+          "/Users/luccalp/Documents/phd/pds_analysis/reference/large_pulse_templates/template_41519_C2_2.txt"
+        ]
+      },
+      "boza": {
+        "run": "099999",
+        "kernel": "kernel-boza.npy",
+        "templates": [
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/templates_spe_jacob/template_99999_C2_1.txt",
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/templates_spe_jacob/template_99999_C2_2.txt"
+        ]
+      }
+    }
+  },
+  "C4": {
+    "fields": 7,
+    "arrays": [
+      1,
+      2
+    ],
+    "waveform_source": "/Users/luccalp/Documents/phd/sag_analysis/coincidence/selected_waveforms/coinc_M3-M4_vs_M5-M6_save_C1-C2-C3-C4-C5-C6-C7-C8-M1-M2-M7-M8_a0_rnone_noise500_post2000_full11000",
+    "families": {
+      "lucca": {
+        "run": "041535",
+        "kernel": "kernel-lucca.npy",
+        "templates": [
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/C4/041535/templates/template_41535_C4_1.txt",
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/C4/041535/templates/template_41535_C4_2.txt"
+        ]
+      },
+      "waffles": {
+        "run": "042067",
+        "kernel": "kernel-waffles.npy",
+        "templates": [
+          "/Users/luccalp/Documents/phd/pds_analysis/reference/large_pulse_templates/template_42067_C4_1.txt",
+          "/Users/luccalp/Documents/phd/pds_analysis/reference/large_pulse_templates/template_42067_C4_2.txt"
+        ]
+      },
+      "boza": {
+        "run": "099999",
+        "kernel": "kernel-boza.npy",
+        "templates": [
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/templates_spe_jacob/template_99999_C4_1.txt",
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/templates_spe_jacob/template_99999_C4_2.txt"
+        ]
+      }
+    }
+  },
+  "M5": {
+    "fields": 22,
+    "arrays": [
+      1,
+      2
+    ],
+    "waveform_source": "Bundled archived waveform and weights",
+    "families": {
+      "lucca": {
+        "run": "043354",
+        "kernel": "fit_kernel.npy",
+        "templates": [
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/M5/043354/templates/template_43354_M5_1.txt",
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/M5/043354/templates/template_43354_M5_2.txt"
+        ]
+      },
+      "waffles": {
+        "run": "042320",
+        "kernel": "kernel-waffles.npy",
+        "templates": [
+          "/Users/luccalp/Documents/phd/pds_analysis/reference/large_pulse_templates/template_42320_M5_1.txt",
+          "/Users/luccalp/Documents/phd/pds_analysis/reference/large_pulse_templates/template_42320_M5_2.txt"
+        ]
+      },
+      "boza": {
+        "run": "099999",
+        "kernel": "kernel-boza.npy",
+        "templates": [
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/templates_spe_jacob/template_99999_M5_1.txt",
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/templates_spe_jacob/template_99999_M5_2.txt"
+        ]
+      }
+    }
+  },
+  "M6": {
+    "fields": 22,
+    "arrays": [
+      1,
+      2
+    ],
+    "waveform_source": "Archived M6 run 043355 matched late veto",
+    "families": {
+      "lucca": {
+        "run": "043355",
+        "kernel": "fit_kernel.npy",
+        "templates": [
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/M6/043355/templates/template_43355_M6_1.txt",
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/M6/043355/templates/template_43355_M6_2.txt"
+        ]
+      },
+      "waffles": {
+        "run": "040808",
+        "kernel": "kernel-waffles.npy",
+        "templates": [
+          "/Users/luccalp/Documents/phd/pds_analysis/reference/large_pulse_templates/template_40808_M6_1.txt",
+          "/Users/luccalp/Documents/phd/pds_analysis/reference/large_pulse_templates/template_40808_M6_2.txt"
+        ]
+      },
+      "boza": {
+        "run": "099999",
+        "kernel": "kernel-boza.npy",
+        "templates": [
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/templates_spe_jacob/template_99999_M6_1.txt",
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/templates_spe_jacob/template_99999_M6_2.txt"
+        ]
+      }
+    }
+  },
+  "M7": {
+    "fields": 21,
+    "arrays": [
+      1,
+      2
+    ],
+    "waveform_source": "Archived M7 fixed-onset waveforms",
+    "families": {
+      "lucca": {
+        "run": "039365",
+        "kernel": "fit_kernel.npy",
+        "templates": [
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/M7/039365/templates/template_39365_M7_1.txt",
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/M7/039365/templates/template_39365_M7_2.txt"
+        ]
+      },
+      "waffles": {
+        "run": "043229",
+        "kernel": "kernel-waffles.npy",
+        "templates": [
+          "/Users/luccalp/Documents/phd/pds_analysis/reference/large_pulse_templates/template_43229_M7_1.txt",
+          "/Users/luccalp/Documents/phd/pds_analysis/reference/large_pulse_templates/template_43229_M7_2.txt"
+        ]
+      },
+      "boza": {
+        "run": "099999",
+        "kernel": "kernel-boza.npy",
+        "templates": [
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/templates_spe_jacob/template_99999_M7_1.txt",
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/templates_spe_jacob/template_99999_M7_2.txt"
+        ]
+      }
+    }
+  },
+  "M8": {
+    "fields": 22,
+    "arrays": [
+      1,
+      2
+    ],
+    "waveform_source": "Bundled archived waveform and weights",
+    "families": {
+      "lucca": {
+        "run": "039366",
+        "kernel": "fit_kernel.npy",
+        "templates": [
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/M8/039366/templates/template_39366_M8_1.txt",
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/M8/039366/templates/template_39366_M8_2.txt"
+        ]
+      },
+      "waffles": {
+        "run": "042321",
+        "kernel": "kernel-waffles.npy",
+        "templates": [
+          "/Users/luccalp/Documents/phd/pds_analysis/reference/large_pulse_templates/template_42321_M8_1.txt",
+          "/Users/luccalp/Documents/phd/pds_analysis/reference/large_pulse_templates/template_42321_M8_2.txt"
+        ]
+      },
+      "boza": {
+        "run": "099999",
+        "kernel": "kernel-boza.npy",
+        "templates": [
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/templates_spe_jacob/template_99999_M8_1.txt",
+          "/Users/luccalp/Documents/phd/sag_analysis/templates/templates_spe_jacob/template_99999_M8_2.txt"
+        ]
+      }
+    }
+  }
+}

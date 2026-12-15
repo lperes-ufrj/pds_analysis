@@ -1,0 +1,92 @@
+{
+  "parameters": {
+    "alpha_3_exc": {
+      "value": 0.8254956299336386,
+      "uncertainty": 0.00204806985209307,
+      "p16": 0.82343526548108,
+      "p84": 0.8274522873031434
+    },
+    "alpha_3_rec": {
+      "value": 0.8659238684537787,
+      "uncertainty": 0.002748623171041878,
+      "p16": 0.863192888943164,
+      "p84": 0.8686905382710368
+    }
+  },
+  "parameter_order": [
+    "alpha_3_exc",
+    "alpha_3_rec"
+  ],
+  "covariance": [
+    [
+      4.194590119052531e-06,
+      9.893596887214297e-08
+    ],
+    [
+      9.893596887214297e-08,
+      7.55492933638831e-06
+    ]
+  ],
+  "source": "/Users/luccalp/Documents/phd/pds_analysis/physics-analysis-lucca/results/waveform-runs/template-boza__bin-average__t0-scan2__xmin-t0__arapuca-all__tau-fast-free/M8",
+  "requested_resamples": 2000,
+  "assumption": "Field measurements are independent conditional on the waveform setup.",
+  "lifetime_fields_kV_cm": [
+    0.0,
+    0.028571429,
+    0.057142857,
+    0.085714286,
+    0.11428571,
+    0.14285714,
+    0.17142857,
+    0.2,
+    0.22857143,
+    0.25714286,
+    0.28571429,
+    0.31428571,
+    0.34285714,
+    0.37142857,
+    0.4,
+    0.42857143,
+    0.44,
+    0.44485714,
+    0.58571429,
+    0.68571429,
+    0.77142857,
+    0.83428571
+  ],
+  "saved_fields": 22,
+  "interactive": false,
+  "alpha_fields_kV_cm": [
+    0.0,
+    0.028571429,
+    0.057142857,
+    0.085714286,
+    0.11428571,
+    0.14285714,
+    0.17142857,
+    0.2,
+    0.22857143,
+    0.25714286,
+    0.28571429,
+    0.31428571,
+    0.34285714,
+    0.37142857,
+    0.4,
+    0.42857143,
+    0.44,
+    0.44485714,
+    0.58571429,
+    0.68571429,
+    0.77142857,
+    0.83428571
+  ],
+  "exciton_to_ion_ratio_fixed": 0.21,
+  "tau3_us": 2.1,
+  "tau3_error_us": 0.02,
+  "recombination_assumption": "R(infinity) = 1; weak triplet-triplet quenching.",
+  "sampling": "Shared lifetime resample for tau_slow and R(E). Joint Gaussian tau_slow and f_prompt in each field. Physical draws retained.",
+  "chi2": 7.337285181251844,
+  "ndof": 20,
+  "chi2_ndof": 0.36686425906259224,
+  "accepted_resamples": 2000
+}

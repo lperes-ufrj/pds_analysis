@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "--arapuca-m8",
+    "--lucca",
+    "--t0-scan2",
+    "--bin-average",
+    "--xlabel-linear",
+    "--ylabel-log"
+  ],
+  "mode": "batch",
+  "modules": [
+    "M8"
+  ],
+  "all_modules": false,
+  "field_kv": null,
+  "template": "lucca",
+  "binning": "average",
+  "t0_mode": "scan2",
+  "xmin": "t0",
+  "xmax_us": null,
+  "tau_fast": 6,
+  "intermediate": false,
+  "xscale": "linear",
+  "yscale": "log",
+  "module_argv": {
+    "M8": [
+      "--arapuca-m8",
+      "--lucca",
+      "--t0-scan2",
+      "--bin-average",
+      "--xlabel-linear",
+      "--ylabel-log"
+    ]
+  },
+  "module_mode": {
+    "M8": "batch"
+  }
+}

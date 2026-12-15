@@ -1,0 +1,73 @@
+{
+  "argv": [
+    "--boza",
+    "--arapuca-all",
+    "--t0-scan2",
+    "--taw_fast-free"
+  ],
+  "mode": "batch",
+  "modules": [
+    "C1",
+    "C2",
+    "C4",
+    "M5",
+    "M6",
+    "M7",
+    "M8"
+  ],
+  "all_modules": true,
+  "field_kv": null,
+  "template": "boza",
+  "binning": "average",
+  "t0_mode": "scan2",
+  "xmin": "t0",
+  "xmax_us": null,
+  "tau_fast": "free",
+  "intermediate": false,
+  "xscale": "linear",
+  "yscale": "log",
+  "module_argv": {
+    "C1": [
+      "--boza",
+      "--arapuca-all",
+      "--t0-scan2",
+      "--taw_fast-free"
+    ],
+    "C2": [
+      "--boza",
+      "--arapuca-all",
+      "--t0-scan2",
+      "--taw_fast-free"
+    ],
+    "C4": [
+      "--boza",
+      "--arapuca-all",
+      "--t0-scan2",
+      "--taw_fast-free"
+    ],
+    "M5": [
+      "--boza",
+      "--arapuca-all",
+      "--t0-scan2",
+      "--taw_fast-free"
+    ],
+    "M6": [
+      "--boza",
+      "--arapuca-all",
+      "--t0-scan2",
+      "--taw_fast-free"
+    ],
+    "M7": [
+      "--boza",
+      "--arapuca-all",
+      "--t0-scan2",
+      "--taw_fast-free"
+    ],
+    "M8": [
+      "--boza",
+      "--arapuca-all",
+      "--t0-scan2",
+      "--taw_fast-free"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "module": "M7",
+  "voltage_kV": 140.0,
+  "template_family": "lucca",
+  "template_run": "039365",
+  "template_arrays": [
+    1,
+    2
+  ],
+  "field_kV_cm": 0.4,
+  "xmin_us": 1.0648080124984542,
+  "xmax_us": 2.0,
+  "t0_us": 1.0648080125121875,
+  "tau_fast_us": 0.006,
+  "parameters": {
+    "t0": 1.0648080125121875,
+    "Aslow": 2.4098528854047974,
+    "Afast": 155.54644055506233,
+    "tau_slow": 0.13361485500245382
+  },
+  "parameter_errors": {},
+  "parameter_covariance": null,
+  "chi2": 55858.830363170135,
+  "ndof": 54,
+  "valid_minimum": true
+}

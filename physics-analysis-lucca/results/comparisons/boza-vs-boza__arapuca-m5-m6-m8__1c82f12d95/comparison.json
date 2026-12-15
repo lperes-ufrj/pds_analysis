@@ -1,0 +1,11 @@
+{
+  "runs": [
+    "template-boza__bin-average__t0-scan2__xmin-t0__arapuca-all",
+    "template-boza__bin-average__t0-scan2__xmin-t0__arapuca-all__tau-fast-free"
+  ],
+  "modules": [
+    "M5",
+    "M6",
+    "M8"
+  ]
+}

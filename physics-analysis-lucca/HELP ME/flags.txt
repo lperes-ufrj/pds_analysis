@@ -1,0 +1,75 @@
+Waveform fit CLI
+
+  python run_analysis.py
+  python run_analysis.py --interactive --arapuca-m8 --field-kv 0
+
+The command runs in batch by default.
+
+--arapuca-MODULE           Select a module, e.g. --arapuca-c4 or --arapuca-m7. Repeat to combine.
+--arapuca-all              Fit C1, C2, C4, M5, M6, M7 and M8 (default).
+--interactive              Open fits in the native Minuit editor.
+--field-kv KV              Fit one voltage. Default: --all-waveforms.
+--xmin US                  Fix the fit-window start in µs. Use 0.25 for the original window.
+--xmin-t0                  Refit from the initial fitted t0 (default).
+--xmax US                  Fit-window end. Default: M5 4.0 µs, M8 4.5 µs.
+--lucca                    Select Lucca SPE (default).
+--boza                     Select Boza SPE (alias: --jacob).
+--waffles                  Select Waffles Large Pulses (alias: --lpt).
+--list-templates           List templates by family. No module needed.
+--list-fields              List voltages for the selected modules.
+
+--t0-free                  Free onset in each field (default).
+--t0-scan                  Shared onset from archived references.
+--t0-scan2                 Shared onset from rising-edge tangents (±7 ticks).
+--bin-average              Average the model over each 16 ns bin (default).
+--bin-center               Evaluate the model at each bin center.
+--taw_fast-NS              Fix the fast lifetime in ns (default: 6 ns).
+--taw_fast-free            Fit the fast lifetime starting at 6 ns.
+--baseline                 Constant C after SPE convolution, bounded by pre-trigger mean ± 3 SEM.
+--rising                   Shared rise, free t0. Rise and fast lifetimes free up to 100 ns.
+                           Cannot be combined with onset scans or --intermediate.
+--intermediate             Add a convolved exponential with free A_I and tau_I (seed: 365 ns).
+
+--xlabel-linear / --xlabel-log  Time axis. Default: linear.
+--ylabel-linear / --ylabel-log  Amplitude axis. Default: log.
+--help                     Show all options and aliases.
+
+Positional module names are also accepted. All seven modules support
+all three template families.
+
+Physics fit CLI
+
+  python fit-physics.py --folder_RUN_NAME
+
+--folder_RUN_NAME          Read a named run under results/waveform-runs.
+--alphas                   Fit the excitation and recombination triplet fractions.
+--taw_slow                 Fit the Segreto slow-lifetime curve.
+--interactive              Inspect the requested physics fits in Minuit before export.
+--bootstrap N              Number of uncertainty resamples (default: 2000).
+
+With neither fit flag, both fits run. Results are saved in
+results/waveform-runs/RUN_NAME/fit-physics/MODULE/ as JSON and PNG.
+The lifetime fit uses the stored lifetime errors. The two-fraction fit
+uses the joint lifetime and prompt-fraction covariance and propagates
+the error in tau_3 while refitting recombination in every resample.
+r = 0.21 is held fixed. Fields are treated as independent conditional on
+the waveform setup. Runs without joint waveform covariance need a
+waveform rerun for the two-fraction fit.
+The lifetime fit also exports the inferred R(E) as recombination.csv
+and recombination.png when the rates imply physical probabilities.
+The two-fraction fit uses the same R(E) model and joint resamples.
+
+Comparison CLI
+
+  python compare.py --Afast --1/fprompt --m8 --m6 --m5 --folder_RUN_1 --folder_RUN_2
+  python compare.py --folder_RUN_1 --folder_RUN_2 --folder_RUN_3
+
+Select two or three folders under results/waveform-runs. Each observable
+gets its own PNG under results/comparisons, with one side-by-side panel
+per folder and a shared scale. The default includes all available modules
+and observables. Use --help to list the individual selection flags.
+--1/fprompt uses slow lifetime on the horizontal axis. The other plots
+use electric field. Uncertainty bars use the errors stored in each run.
+When M7 and other modules are selected, M7 uses a separate row. The
+method panels within each row have identical limits. Open plot markers
+identify fixed values or points with unavailable uncertainties.

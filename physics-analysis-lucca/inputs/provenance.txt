@@ -1,0 +1,4 @@
+M5 archived fits: /Users/luccalp/Documents/Codex/2026-10-13/make-a-presentation-about-both-procedures/analysis_frames/results/m5_m6_new_templates_bertolini_20261111_xmax4us/M5
+M5 SPE: /Users/luccalp/Documents/phd/sag_analysis/templates/M5/043354/outputs/lucca_templates
+M8 archived fits: /Users/luccalp/Documents/phd/sag_analysis/calib/understanding_template/Fit Trial/results/M8/Lucca
+M8 SPE: /Users/luccalp/Documents/phd/sag_analysis/templates/M8/039366/templates

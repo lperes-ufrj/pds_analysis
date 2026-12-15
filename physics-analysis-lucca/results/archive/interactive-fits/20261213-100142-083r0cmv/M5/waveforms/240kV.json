@@ -1,0 +1,18 @@
+{
+  "module": "M5",
+  "voltage_kV": 240.0,
+  "field_kV_cm": 0.68571429,
+  "xmax_us": 4.0,
+  "t0_us": 0.9923592240818196,
+  "tau_fast_us": 0.006,
+  "parameters": {
+    "t0": 0.9923592240818196,
+    "Aslow": 0.3399788533841397,
+    "Afast": 68.06276656545181,
+    "tau_slow": 1.6134255596923193
+  },
+  "parameter_errors": {},
+  "chi2": 1414.6486987911314,
+  "ndof": 230,
+  "valid_minimum": false
+}

@@ -1,0 +1,92 @@
+{
+  "parameters": {
+    "alpha_3_exc": {
+      "value": 0.8541544936393326,
+      "uncertainty": 0.004029485630541265,
+      "p16": 0.8504308593835276,
+      "p84": 0.8573308614286963
+    },
+    "alpha_3_rec": {
+      "value": 0.8781035786328139,
+      "uncertainty": 0.004269706715882867,
+      "p16": 0.8738732530488721,
+      "p84": 0.8824890731962741
+    }
+  },
+  "parameter_order": [
+    "alpha_3_exc",
+    "alpha_3_rec"
+  ],
+  "covariance": [
+    [
+      1.6236754446738537e-05,
+      -8.817023080623498e-06
+    ],
+    [
+      -8.817023080623498e-06,
+      1.8230395439655257e-05
+    ]
+  ],
+  "source": "/Users/luccalp/Documents/phd/pds_analysis/physics-analysis-lucca/results/waveform-runs/template-boza__bin-average__t0-scan2__xmin-t0__arapuca-all__tau-fast-free/M5",
+  "requested_resamples": 2000,
+  "assumption": "Field measurements are independent conditional on the waveform setup.",
+  "lifetime_fields_kV_cm": [
+    0.0,
+    0.028571429,
+    0.057142857,
+    0.085714286,
+    0.11428571,
+    0.14285714,
+    0.17142857,
+    0.2,
+    0.22857143,
+    0.25714286,
+    0.28571429,
+    0.31428571,
+    0.34285714,
+    0.37142857,
+    0.4,
+    0.42857143,
+    0.44,
+    0.44485714,
+    0.58571429,
+    0.68571429,
+    0.77142857,
+    0.83428571
+  ],
+  "saved_fields": 22,
+  "interactive": false,
+  "alpha_fields_kV_cm": [
+    0.0,
+    0.028571429,
+    0.057142857,
+    0.085714286,
+    0.11428571,
+    0.14285714,
+    0.17142857,
+    0.2,
+    0.22857143,
+    0.25714286,
+    0.28571429,
+    0.31428571,
+    0.34285714,
+    0.37142857,
+    0.4,
+    0.42857143,
+    0.44,
+    0.44485714,
+    0.58571429,
+    0.68571429,
+    0.77142857,
+    0.83428571
+  ],
+  "exciton_to_ion_ratio_fixed": 0.21,
+  "tau3_us": 2.1,
+  "tau3_error_us": 0.02,
+  "recombination_assumption": "R(infinity) = 1; weak triplet-triplet quenching.",
+  "sampling": "Shared lifetime resample for tau_slow and R(E). Joint Gaussian tau_slow and f_prompt in each field. Physical draws retained.",
+  "chi2": 4.530267595001906,
+  "ndof": 20,
+  "chi2_ndof": 0.22651337975009528,
+  "accepted_resamples": 2000
+}

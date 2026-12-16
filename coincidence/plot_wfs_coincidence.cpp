@@ -572,9 +572,7 @@ void writeCutSummary(
            << max_full_range_amplitude << " ADC\n"
            << "4. Primary peak must be inside the configured signal region\n"
            << "5. No significant additional peak may be outside the signal region\n"
-           << "   Significant peak: smoothed height >= max("
-           << analyzer.minimumPeakHeightAdc() << " ADC, "
-           << analyzer.minimumPeakHeightSigma() << " * noise RMS)\n"
+           << "   " << analyzer.significantPeakDescription() << '\n'
            << "------------------------------------------------\n";
 
     for (const unsigned int channel : channels) {

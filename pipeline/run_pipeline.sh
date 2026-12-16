@@ -310,9 +310,10 @@ if [[ $INTERVALS != "$REPO_DIR/coincidence/waveform_intervals.ini" ]]; then
     INTERVALS_LABEL=$(basename "$INTERVALS" .ini)
     INTERVALS_LABEL=_iv-${INTERVALS_LABEL#waveform_intervals_}
 fi
-# The [peak_finder] INI section is left out: only the selection stage uses it.
+# The [peak_finder] INI section and the per-channel mlr_template lines are left
+# out: only the selection stage uses them.
 intervals_for_coincidence() {
-    awk '/^[[:space:]]*\[/ { skip = ($0 ~ /\[peak_finder\]/) } !skip' "$INTERVALS"
+    awk '/^[[:space:]]*\[/ { skip = ($0 ~ /\[peak_finder\]/) } !skip && !/^[[:space:]]*mlr_template[[:space:]]*=/' "$INTERVALS"
 }
 
 # equal noise and post-signal limits keep the tag of the single limit they

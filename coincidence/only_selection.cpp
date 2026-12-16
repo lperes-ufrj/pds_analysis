@@ -657,9 +657,7 @@ void writeCutSummary(
            << options.max_full_range_amplitude << " ADC\n"
            << "4. Primary peak must be inside the configured signal region\n"
            << "5. No significant additional peak may be outside the signal region\n"
-           << "   Significant peak: smoothed height >= max("
-           << analyzer.minimumPeakHeightAdc() << " ADC, "
-           << analyzer.minimumPeakHeightSigma() << " * noise RMS)\n"
+           << "   " << analyzer.significantPeakDescription() << '\n'
            << "6. A significant peak is required: "
            << (options.require_peak ? "yes" : "no (not applied)") << '\n'
            << "------------------------------------------------\n";

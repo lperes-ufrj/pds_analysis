@@ -1,0 +1,25 @@
+{
+  "_status": "PLACEHOLDER. Membrane positions read off the sketch on slide 38 of pdvd_workshop_march25.pdf (not to scale) plus the 75.8 cm vertical spacing of geometry v4. Replace with the GDML values (OpDet centres) before quoting numbers.",
+  "_frame": "LArSoft PDVD frame, cm. x vertical (drift), cathode at x=0, top anode x=+341.51, bottom anode x=-341.51. y horizontal across CRPs, -336..336. z 0..300 (CRP edge). Source: slides 22-23 of pdvd_workshop_march25.pdf.",
+  "active_volume": {"x": [-341.51, 341.51], "y": [-336.0, 336.0], "z": [0.0, 300.0]},
+  "cathode_x": 0.0,
+  "cathode_transparency": 0.0,
+  "_cathode_transparency": "fraction of light crossing the cathode plane; 0 = opaque. Unknown for PDVD (perforated resistive panels).",
+  "field_cage_transparency": 1.0,
+  "_field_cage_transparency": "flat factor for the field-cage bars in front of membrane modules; unknown, cancels between membrane modules if equal",
+  "xa_active_side_cm": 65.3,
+  "_xa_active_side_cm": "X-ARAPUCA active window, 65.3 x 65.3 cm2 (slide 36 of pdvd_workshop_march25.pdf)",
+  "membrane_gap_cm": 20.0,
+  "_membrane_gap_cm": "PLACEHOLDER distance from the active-volume y face to the membrane module window (modules sit behind the field cage)",
+  "modules": {
+    "M1": {"wall": "+y", "x": 297.5, "z": 150.0},
+    "M2": {"wall": "+y", "x": 221.7, "z": 150.0},
+    "M3": {"wall": "-y", "x": 297.5, "z": 150.0},
+    "M4": {"wall": "-y", "x": 221.7, "z": 150.0},
+    "M5": {"wall": "+y", "x": -221.7, "z": 150.0},
+    "M6": {"wall": "+y", "x": -297.5, "z": 150.0},
+    "M7": {"wall": "-y", "x": -221.7, "z": 150.0},
+    "M8": {"wall": "-y", "x": -297.5, "z": 150.0}
+  },
+  "_modules": "Cathode modules C1-C8 (double-sided, at x=0) are not included: their (y,z) cannot be read reliably from the sketch."
+}

@@ -1,3 +1,29 @@
+"""Template-convolved fit of the mean waveform of ONE channel.
+
+Usage:
+    python fitting_bertolini.py [options]
+
+Without options: channel 2081, Francesca templates, the hard-coded
+20260909 coincidence rounds and field list, as before. The options run it
+on a pipeline sample instead (same layout as fitting_bertolini_avg.py):
+
+    --channel CH          2080/2081 (M8), 2060/2061 (M6), 2050/2051 (M5)
+    --selection-dir DIR   folder with the channel_<ch>_coincidence_scan_*.csv
+                          (or channel_<ch>_only_selection_scan_*.csv)
+    --coinc-tag TAG       tag in the CSV names (default: folder name of
+                          --selection-dir)
+    --run-set SET         reduced | full (pds/runs.py); default: the
+                          hard-coded field list
+    --templates SET       francesca (default) or lucca, see pds/modules.py
+    --out-dir DIR         output folder (default $PDS_OUTPUT/fit/waveform_fits);
+                          plots go to DIR/plots_bertolini/<channel>/
+    --batch               no interactive Minuit windows (also when no TTY)
+
+Interactive Minuit windows: one for the fit of every field and one for the
+tau_slow-vs-field fit. No propagated uncertainties here (only
+fitting_bertolini_avg.py has --propagate-uncertainties).
+"""
+import argparse
 import os
 import sys
 
@@ -14,7 +40,33 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))   # <repo>/fit/waveform_
 REPO_DIR = os.path.dirname(os.path.dirname(SCRIPT_DIR))   # <repo>
 sys.path.insert(0, REPO_DIR)
 from pds import paths  # noqa: E402
-OUT_DIR = str(paths.FIT_DIR / 'waveform_fits')            # plots and parameters
+from pds.runs import run_set  # noqa: E402
+from pds import modules as pds_modules  # noqa: E402
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description='Template-convolved fit of one channel mean waveform.')
+    parser.add_argument('--channel', type=int, default=2081)
+    parser.add_argument('--selection-dir', default=None,
+                        help='folder with the per-channel aggregate CSVs')
+    parser.add_argument('--coinc-tag', default=None,
+                        help='tag in the CSV names (default: the folder name '
+                             'of --selection-dir)')
+    parser.add_argument('--run-set', default=None, choices=('full', 'reduced'),
+                        help='default: the hard-coded field list')
+    parser.add_argument('--templates', default='francesca',
+                        choices=('francesca', 'lucca'))
+    parser.add_argument('--out-dir', default=None)
+    parser.add_argument('--batch', action='store_true',
+                        help='skip the interactive Minuit windows')
+    return parser.parse_args()
+
+
+ARGS = parse_args()
+INTERACTIVE = not ARGS.batch and sys.stdin.isatty()
+
+OUT_DIR = ARGS.out_dir or str(paths.FIT_DIR / 'waveform_fits')  # plots and parameters
 
 SAMPLE = 16  # ns
 
@@ -26,7 +78,7 @@ FREQUENCY_WINDOW = 1 / TIME_WINDOW
 
 # canal (array de SiPM) analisado:
 #   2080/2081 (M8), 2060/2061 (M6), 2050/2051 (M5).
-CHANNEL = 2081
+CHANNEL = ARGS.channel
 
 # por canal: template da Francesca e rodada de coincidencia
 # (subpasta de coincidence/selected_waveforms/, a mesma publicada no GitHub
@@ -50,10 +102,41 @@ CHANNEL_CONFIG = {
     2051: dict(template='template_41522_M5_2.txt', scan=SCAN_LOW, skip_fields=()),
 }
 
-CFG = CHANNEL_CONFIG[CHANNEL]
+if CHANNEL not in CHANNEL_CONFIG:
+    raise SystemExit(f'canal invalido: {CHANNEL}. '
+                     f'Validos: {", ".join(map(str, CHANNEL_CONFIG))}')
+
+CFG = dict(CHANNEL_CONFIG[CHANNEL])
+
+# template do canal no conjunto escolhido (pds/modules.py); com francesca e
+# o mesmo arquivo do CHANNEL_CONFIG
+TEMPLATE_DIR = pds_modules.TEMPLATE_SETS[ARGS.templates]
+_set_templates = {ch: path for _entries in pds_modules.templates(ARGS.templates).values()
+                  for ch, path in _entries}
+if CHANNEL not in _set_templates:
+    raise SystemExit(f'canal {CHANNEL} sem template no conjunto {ARGS.templates}')
+CFG['template'] = _set_templates[CHANNEL].name
+
+# Ajuste proprio do conjunto lucca, o mesmo do fitting_bertolini_avg.py
+# (SET_TUNING): a subida do template lucca comeca antes da janela de t0 da
+# Francesca, entao t0 em [0.84, 1.04] us (semente 0.94) e teto do fit 4.5 us.
+SET_TUNING = {
+    'lucca': {ch: dict(fit_max=4.5, t0_limits=(0.84, 1.04), t0_seed=0.94)
+              for ch in (2080, 2081, 2050, 2051)},
+}
+CFG.update(SET_TUNING.get(ARGS.templates, {}).get(CHANNEL, {}))
 
 
 def coincidence_file(run):
+    if ARGS.selection_dir:
+        # amostra do pipeline/run_pipeline.sh: o nome do arquivo traz o tag
+        tag = ARGS.coinc_tag or os.path.basename(os.path.normpath(ARGS.selection_dir))
+        candidates = [os.path.join(ARGS.selection_dir,
+                                   pattern.format(ch=CHANNEL, run=run, scan=tag))
+                      for pattern in (PATTERN,
+                                      'channel_{ch}_only_selection_scan_run_0{run}_{scan}.csv')]
+        return next((c for c in candidates if os.path.isfile(c)), candidates[0])
+
     return (REPO_DIR + f'/coincidence/selected_waveforms/{CFG["scan"]}/'
             + PATTERN.format(ch=CHANNEL, run=run, scan=CFG['scan']))
 
@@ -197,9 +280,7 @@ plt.close()
 
 # pareamento canal <-> template
 
-TEMPLATE = np.loadtxt(
-    str(paths.FRANCESCA_TEMPLATE_DIR) + f'/{CFG["template"]}'
-)
+TEMPLATE = np.loadtxt(TEMPLATE_DIR / CFG['template'])
 
 # kernel do fit: template da Francesca do canal analisado, causal e de
 # area unitaria. E este objeto, e nao o template alinhado por correlacao,
@@ -256,6 +337,9 @@ runs = {
     270:   43386
 }
 
+if ARGS.run_set:
+    runs = {kv: int(run) for kv, run in sorted(run_set(ARGS.run_set).items())}
+
 runs = {f: r for f, r in runs.items() if f not in CFG['skip_fields']}
 
 # Loop principal: fit forward-fold campo a campo
@@ -295,8 +379,10 @@ TAU_FAST_FIXED = 0.006   # us -- singlet do LAr, valor de literatura.
 T0_CENTER = 1.008        # us, valor do ajuste em E=0
 T0_HALF = 0.010          # us, meia-janela permitida (~0.6 amostra)
 
+T0_LIMITS = CFG.get('t0_limits', (T0_CENTER - T0_HALF, T0_CENTER + T0_HALF))
+
 initial_guesses = {
-    't0': T0_CENTER,
+    't0': CFG.get('t0_seed', T0_CENTER),
     'Aslow': 1.16,
     # 63.3 * 0.00162 / 0.006 = 17.1: preserva o produto A_f*tau_f do ajuste
     # interativo, que foi feito com tau_fast = 1.62 ns
@@ -306,7 +392,7 @@ initial_guesses = {
 }
 
 LIMITS = {
-    't0':       (T0_CENTER - T0_HALF, T0_CENTER + T0_HALF),
+    't0':       T0_LIMITS,
     'Aslow':    (0, 5),
     'Afast':    (0, 100),
     # tau_slow deve CAIR com o campo; o piso fica folgado de proposito para
@@ -317,6 +403,13 @@ LIMITS = {
 
 # semente do ajuste sequencial, atualizada a cada campo
 seed = dict(initial_guesses)
+
+
+def _annotate_chi2(chi2, ndf):
+    # painel interativo: o Minuit so mostra FCN (= chi2); acrescenta chi2/ndf
+    plt.gca().text(0.98, 0.95, f'$\\chi^2$/ndf = {chi2:.1f} / {ndf} = {chi2 / ndf:.2f}',
+                   transform=plt.gca().transAxes, ha='right', va='top')
+
 
 l2_by_field = {}
 
@@ -363,7 +456,7 @@ for field, run in runs.items():
     """
 
     FIT_MIN = 0.25    # us
-    FIT_MAX = 3  # us
+    FIT_MAX = CFG.get('fit_max', 3)  # us (4.5 com lucca)
 
     mask = (time_array > FIT_MIN) & (time_array < FIT_MAX)
 
@@ -383,9 +476,13 @@ for field, run in runs.items():
 
     m.fixed['tau_fast'] = True
 
-    # descomente para reabrir o painel interativo num campo especifico
-    if field == 0:
-        m.interactive()
+    # painel interativo em todo campo (--batch desliga)
+    if INTERACTIVE:
+        def _plot_plain(args, _cost=cost, _m=m):
+            _cost.visualize(args)
+            _annotate_chi2(_cost(*args), len(_cost.data) - _m.nfit)
+
+        m.interactive(plot=_plot_plain)
 
     m.migrad()
     m.hesse()
@@ -723,7 +820,8 @@ m_tau.limits['alpha'] = (0.1, 5.0)
 m_tau.limits['beta'] = (0, 5.0)
 m_tau.limits['k_E'] = (0.001, 2.0)
 
-m_tau.interactive()
+if INTERACTIVE:
+    m_tau.interactive()
 m_tau.migrad()
 m_tau.hesse()
 

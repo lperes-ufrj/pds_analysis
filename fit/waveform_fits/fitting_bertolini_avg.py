@@ -32,6 +32,10 @@ what pipeline/run_pipeline.sh uses to fit one cut set:
                           or full. Only with --propagate-uncertainties
     --cov-shrinkage X     weight of the diagonal in shrinkage mode (0.05)
     --batch               no interactive Minuit windows (also when no TTY)
+
+Interactive Minuit windows: one for the waveform fit of every field (with
+--propagate-uncertainties, on the first of its three passes) and one for
+the tau_slow-vs-field fit.
 """
 import argparse
 import os
@@ -662,6 +666,12 @@ LIMITS = {
 # semente do ajuste sequencial, atualizada a cada campo
 seed = dict(initial_guesses)
 
+
+def _annotate_chi2(chi2, ndf):
+    # painel interativo: o Minuit so mostra FCN (= chi2); acrescenta chi2/ndf
+    plt.gca().text(0.98, 0.95, f'$\\chi^2$/ndf = {chi2:.1f} / {ndf} = {chi2 / ndf:.2f}',
+                   transform=plt.gca().transAxes, ha='right', va='top')
+
 l2_by_field = {}
 
 for field, run in runs.items():
@@ -741,6 +751,21 @@ for field, run in runs.items():
             for _name, _lim in LIMITS.items():
                 m.limits[_name] = _lim
             m.fixed['tau_fast'] = True
+            # painel interativo em todo campo, so na 1a passada: o ponto
+            # escolhido vira a semente das covariancias das passadas seguintes.
+            # generalized_chi2 e uma funcao simples, sem o visualize de
+            # LeastSquares: o desenho e passado explicitamente (dados com o
+            # erro da diagonal da covariancia desta passada)
+            if _pass == 0 and INTERACTIVE:
+                _yerr = np.sqrt(np.maximum(np.diag(total_fit_covariance), 0.0))
+
+                def _plot_propagated(args, _x=x, _y=y, _yerr=_yerr,
+                                     _chi2=generalized_chi2, _m=m):
+                    plt.errorbar(_x, _y, _yerr, fmt='ok', ms=2, lw=0.5)
+                    plt.plot(_x, model(_x, *args), 'r-')
+                    _annotate_chi2(_chi2(*args), len(_x) - _m.nfit)
+
+                m.interactive(plot=_plot_propagated)
             m.migrad()
             m.hesse()
             if m.valid:
@@ -767,9 +792,13 @@ for field, run in runs.items():
 
         m.fixed['tau_fast'] = True
 
-        # descomente para reabrir o painel interativo num campo especifico
-        if field == 0 and INTERACTIVE:
-            m.interactive()
+        # painel interativo em todo campo (--batch desliga)
+        if INTERACTIVE:
+            def _plot_plain(args, _cost=cost, _m=m):
+                _cost.visualize(args)
+                _annotate_chi2(_cost(*args), len(_cost.data) - _m.nfit)
+
+            m.interactive(plot=_plot_plain)
 
         m.migrad()
         m.hesse()

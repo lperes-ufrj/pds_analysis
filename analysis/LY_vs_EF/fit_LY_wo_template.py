@@ -55,7 +55,7 @@ CHANNELS = [2070,2071]
 # set in main(): output folder, whether to open interactive windows, and the
 # runs to keep (None = every run found)
 OUT_DIR = None
-INTERACTIVE = True
+INTERACTIVE = False
 RUN_FILTER = None
 run_to_efield = {
     # Zero-field reference

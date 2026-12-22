@@ -1,0 +1,122 @@
+# Interactive M8 fits with the lucca templates, for every sample that has a
+# pipeline fit in fit_lucca_propagated/. Two scripts, each in its own folder
+# under output/pipeline/<sample>/reduced/interactive/:
+#
+#   A) fitting_bertolini_avg.py -- M8 = mean of 2080 + 2081, propagated
+#      uncertainties (generalized chi2)
+#        -> interactive/bertolini_avg_lucca_propagated/plots_bertolini_avg/M8/
+#   B) fitting_bertolini.py (the old one) -- one channel at a time, plain
+#      chi2 (it has no propagated uncertainties), one command per channel
+#        -> interactive/bertolini_lucca/plots_bertolini/2080/ and .../2081/
+#
+# A Minuit window opens for every field and for the tau_slow-vs-field fit
+# (needs a terminal and a display; add --batch to skip them).
+# Run from the repository root.
+
+# ==========================================================================
+# group coincidence: 14 of 16 cathode channels, saving M7+M8, rate cut 292 kV
+# coinc_C1-C2-C3-C4-C5-C6-C7-C8_14of16_save_M7-M8_a0_r292kV_noise500_post2000_full10000
+# ==========================================================================
+
+# A) fitting_bertolini_avg.py, M8 (2080 + 2081), propagated uncertainties
+.venv/bin/python fit/waveform_fits/fitting_bertolini_avg.py M8 \
+  --selection-dir coincidence/selected_waveforms/coinc_C1-C2-C3-C4-C5-C6-C7-C8_14of16_save_M7-M8_a0_r292kV_noise500_post2000_full10000 \
+  --coinc-tag coinc_C1-C2-C3-C4-C5-C6-C7-C8_14of16_save_M7-M8_a0_r292kV_noise500_post2000_full10000 \
+  --run-set reduced --templates lucca --propagate-uncertainties \
+  --cutset group_cathode_14of16_noise500_post2000_full10000 \
+  --out-dir output/pipeline/coinc_C1-C2-C3-C4-C5-C6-C7-C8_14of16_save_M7-M8_a0_r292kV_noise500_post2000_full10000/reduced/interactive/bertolini_avg_lucca_propagated
+
+# B) fitting_bertolini.py (old), channel 2080
+.venv/bin/python fit/waveform_fits/fitting_bertolini.py --channel 2080 \
+  --selection-dir coincidence/selected_waveforms/coinc_C1-C2-C3-C4-C5-C6-C7-C8_14of16_save_M7-M8_a0_r292kV_noise500_post2000_full10000 \
+  --coinc-tag coinc_C1-C2-C3-C4-C5-C6-C7-C8_14of16_save_M7-M8_a0_r292kV_noise500_post2000_full10000 \
+  --run-set reduced --templates lucca \
+  --out-dir output/pipeline/coinc_C1-C2-C3-C4-C5-C6-C7-C8_14of16_save_M7-M8_a0_r292kV_noise500_post2000_full10000/reduced/interactive/bertolini_lucca
+
+# B) fitting_bertolini.py (old), channel 2081
+.venv/bin/python fit/waveform_fits/fitting_bertolini.py --channel 2081 \
+  --selection-dir coincidence/selected_waveforms/coinc_C1-C2-C3-C4-C5-C6-C7-C8_14of16_save_M7-M8_a0_r292kV_noise500_post2000_full10000 \
+  --coinc-tag coinc_C1-C2-C3-C4-C5-C6-C7-C8_14of16_save_M7-M8_a0_r292kV_noise500_post2000_full10000 \
+  --run-set reduced --templates lucca \
+  --out-dir output/pipeline/coinc_C1-C2-C3-C4-C5-C6-C7-C8_14of16_save_M7-M8_a0_r292kV_noise500_post2000_full10000/reduced/interactive/bertolini_lucca
+
+# ==========================================================================
+# M3+M4 vs M5+M6, saving M7+M8, rate cut 292 kV, noise < 100
+# coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_r292kV_noise100_post2000_full12000
+# ==========================================================================
+
+# A) fitting_bertolini_avg.py, M8 (2080 + 2081), propagated uncertainties
+.venv/bin/python fit/waveform_fits/fitting_bertolini_avg.py M8 \
+  --selection-dir coincidence/selected_waveforms/coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_r292kV_noise100_post2000_full12000 \
+  --coinc-tag coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_r292kV_noise100_post2000_full12000 \
+  --run-set reduced --templates lucca --propagate-uncertainties \
+  --cutset coinc_noise100_post2000_full12000 \
+  --out-dir output/pipeline/coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_r292kV_noise100_post2000_full12000/reduced/interactive/bertolini_avg_lucca_propagated
+
+# B) fitting_bertolini.py (old), channel 2080
+.venv/bin/python fit/waveform_fits/fitting_bertolini.py --channel 2080 \
+  --selection-dir coincidence/selected_waveforms/coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_r292kV_noise100_post2000_full12000 \
+  --coinc-tag coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_r292kV_noise100_post2000_full12000 \
+  --run-set reduced --templates lucca \
+  --out-dir output/pipeline/coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_r292kV_noise100_post2000_full12000/reduced/interactive/bertolini_lucca
+
+# B) fitting_bertolini.py (old), channel 2081
+.venv/bin/python fit/waveform_fits/fitting_bertolini.py --channel 2081 \
+  --selection-dir coincidence/selected_waveforms/coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_r292kV_noise100_post2000_full12000 \
+  --coinc-tag coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_r292kV_noise100_post2000_full12000 \
+  --run-set reduced --templates lucca \
+  --out-dir output/pipeline/coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_r292kV_noise100_post2000_full12000/reduced/interactive/bertolini_lucca
+
+# ==========================================================================
+# M3+M4 vs M5+M6, saving M7+M8, rate cut 292 kV, noise < 500
+# coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_r292kV_noise500_post2000_full12000
+# ==========================================================================
+
+# A) fitting_bertolini_avg.py, M8 (2080 + 2081), propagated uncertainties
+.venv/bin/python fit/waveform_fits/fitting_bertolini_avg.py M8 \
+  --selection-dir coincidence/selected_waveforms/coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_r292kV_noise500_post2000_full12000 \
+  --coinc-tag coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_r292kV_noise500_post2000_full12000 \
+  --run-set reduced --templates lucca --propagate-uncertainties \
+  --cutset coinc_noise500_post2000_full12000 \
+  --out-dir output/pipeline/coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_r292kV_noise500_post2000_full12000/reduced/interactive/bertolini_avg_lucca_propagated
+
+# B) fitting_bertolini.py (old), channel 2080
+.venv/bin/python fit/waveform_fits/fitting_bertolini.py --channel 2080 \
+  --selection-dir coincidence/selected_waveforms/coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_r292kV_noise500_post2000_full12000 \
+  --coinc-tag coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_r292kV_noise500_post2000_full12000 \
+  --run-set reduced --templates lucca \
+  --out-dir output/pipeline/coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_r292kV_noise500_post2000_full12000/reduced/interactive/bertolini_lucca
+
+# B) fitting_bertolini.py (old), channel 2081
+.venv/bin/python fit/waveform_fits/fitting_bertolini.py --channel 2081 \
+  --selection-dir coincidence/selected_waveforms/coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_r292kV_noise500_post2000_full12000 \
+  --coinc-tag coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_r292kV_noise500_post2000_full12000 \
+  --run-set reduced --templates lucca \
+  --out-dir output/pipeline/coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_r292kV_noise500_post2000_full12000/reduced/interactive/bertolini_lucca
+
+# ==========================================================================
+# M3+M4 vs M5+M6, saving M7+M8, no rate cut, noise < 500
+# coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_rnone_noise500_post2000_full12000
+# ==========================================================================
+
+# A) fitting_bertolini_avg.py, M8 (2080 + 2081), propagated uncertainties
+.venv/bin/python fit/waveform_fits/fitting_bertolini_avg.py M8 \
+  --selection-dir coincidence/selected_waveforms/coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_rnone_noise500_post2000_full12000 \
+  --coinc-tag coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_rnone_noise500_post2000_full12000 \
+  --run-set reduced --templates lucca --propagate-uncertainties \
+  --cutset coinc_rnone_noise500_post2000_full12000 \
+  --out-dir output/pipeline/coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_rnone_noise500_post2000_full12000/reduced/interactive/bertolini_avg_lucca_propagated
+
+# B) fitting_bertolini.py (old), channel 2080
+.venv/bin/python fit/waveform_fits/fitting_bertolini.py --channel 2080 \
+  --selection-dir coincidence/selected_waveforms/coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_rnone_noise500_post2000_full12000 \
+  --coinc-tag coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_rnone_noise500_post2000_full12000 \
+  --run-set reduced --templates lucca \
+  --out-dir output/pipeline/coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_rnone_noise500_post2000_full12000/reduced/interactive/bertolini_lucca
+
+# B) fitting_bertolini.py (old), channel 2081
+.venv/bin/python fit/waveform_fits/fitting_bertolini.py --channel 2081 \
+  --selection-dir coincidence/selected_waveforms/coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_rnone_noise500_post2000_full12000 \
+  --coinc-tag coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_rnone_noise500_post2000_full12000 \
+  --run-set reduced --templates lucca \
+  --out-dir output/pipeline/coinc_M3-M4_vs_M5-M6_save_M7-M8_a0_rnone_noise500_post2000_full12000/reduced/interactive/bertolini_lucca

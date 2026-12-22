@@ -1,0 +1,228 @@
+# C. Lastoria, "Analysis of the light production and propagation in the 4-tonne dual-phase demonstrator",
+#   2020 JINST 15 C06029 (LIDINE 2019 proceedings)  (file: lastoria2020.pdf, Figures 3 and 4)
+# Drift-field dependence of the scintillation time-profile fit parameters.
+#
+# HOW THESE NUMBERS WERE OBTAINED
+#   The paper has no table of these values. Figures 3 and 4 are vector graphics (ROOT -> PDF), so instead of
+#   reading pixels, every marker centre and error-bar end point was extracted directly from the PDF drawing
+#   commands (PyMuPDF), and converted to data units with the linear axis calibration fixed by the labelled
+#   major tick marks of each panel (residual of the calibration fit < 0.02 ns / < 1e-6 for all panels).
+#   So the values ARE digitized from the plots (not author-supplied numbers), but they are exact up to
+#   the coordinate rounding of the PDF (~0.01 pt).
+#
+# READING PRECISION (from +-0.01 pt coordinate resolution, converted with each panel's scale)
+#   tau_slow          : +-0.03 ns            (y scale: 100 ns per 30.08 pt)
+#   Afast_over_Aslow  : +-2e-5               (y scale: 0.05 per 24.60 pt)
+#   tau_int           : +-0.008 ns           (y scale: 20 ns per 26.24 pt)
+#   relA (slow, upper pad): +-6e-5          (y scale: 0.1 per 16.02 pt)
+#   relA (fast/int, lower pad): +-5e-5      (y scale: 0.1 per 22.43 pt)
+#   E_drift           : markers sit at multiples of 0.01 kV/cm to within 2e-5 kV/cm, so E is rounded to 0.01.
+#   Values are printed with more digits than the paper's real precision; that is deliberate (no extra rounding).
+#
+# CROSS-CHECKS PASSED
+#   - Every error bar is symmetric (upper and lower halves equal to < 0.01 pt), so a single sigma is given.
+#   - relA_fast + relA_int + relA_slow = 1 to within 2e-3 for every (series, E) where all three exist.
+#   - relA_fast/relA_slow reproduces the independent Fig.3-right Afast_over_Aslow points to ~1e-4
+#     (e.g. drift scan, E=0.04: 0.130996/0.741433 = 0.17668 vs 0.17667 plotted).
+#   - The grey band line in Fig.4-left sits at tau_int = 50.30 ns, matching the quoted (50.3 +- 6.4) ns.
+#
+# COLUMNS (whitespace separated; lines starting with # are comments)
+#   quantity  : which fit parameter is plotted
+#       tau_slow          = decay time of the slow (triplet, Ar2* 3Sigma_u+) component,   unit ns
+#       Afast_over_Aslow  = A_fast/A_slow, ratio of the fast (singlet) to slow (triplet) amplitude, dimensionless
+#       tau_int           = decay time of the "intermediate" component,                   unit ns
+#       relA              = A_j / (A_fast + A_int + A_slow), relative amplitude of component j, dimensionless
+#     where A_j (j = fast, int, slow) is the normalisation of component j in the paper's fit model (eq. 3.1):
+#       F(t) = G(t - t0, sigma) (x) sum_j (A_j / tau_j) exp(-(t - t0)/tau_j)
+#       F(t)   = fitted average scintillation waveform (photo-electrons per time bin, arbitrary scale)
+#       t      = time (ns); t0 = signal start time (ns, fit parameter)
+#       G(t - t0, sigma) = Gaussian response (time resolution) of width sigma (ns, fit parameter); (x) = convolution
+#       tau_j  = decay time of component j (ns): tau_fast ~ 6 ns, tau_int ~ 50 ns, tau_slow ~ 1.2-1.43 us
+#       A_j    = integrated amplitude of component j (same arbitrary units as F; only ratios are physical)
+#   component : fast / int / slow for relA rows; "-" otherwise
+#   series    : CRT_wavg      = weighted average of all runs, cosmic-ray-tagger trigger   (red squares)
+#               PMT_wavg      = weighted average of all runs, PMT (self) trigger          (black circles)
+#               driftscan_PMT = individual runs of the dedicated drift-field scan, PMT trigger (lilac triangles)
+#   E_kV_cm   : drift field E in the LAr active volume, kV/cm (nominal 0.5 kV/cm; scan 0-0.56 kV/cm)
+#   value     : marker centre, in the unit given in column "unit"
+#   sigma     : half-length of the plotted error bar (symmetric 1-sigma as drawn), same unit as value
+#   flag      : 0 = error bar visible, sigma measured from its end points
+#               1 = NO error bar visible (it is hidden behind the marker); sigma column then holds an UPPER LIMIT,
+#                   i.e. sigma < (marker gap in ROOT = 1.8 pt converted to data units)
+#   unit      : ns, or 1 for dimensionless
+#   figure    : panel of the paper the point comes from
+#
+# NOTES
+#   - The drift scan has two runs at E = 0 kV/cm; both are listed (same E, different value). Which E=0 run in one
+#     panel matches which E=0 run in another panel cannot be told from the figures (rows are sorted by value).
+#   - CRT_wavg exists only at E = 0, 0.48, 0.49 kV/cm.
+#   - Fig.4 left draws the drift-scan graph twice (identical copies); it is listed once.
+#
+# quantity          component  series         E_kV_cm    value    sigma  flag  unit  figure
+tau_slow          -          CRT_wavg          0.00  1412.51    17.05     0    ns  Fig.3 left
+tau_slow          -          CRT_wavg          0.48  1253.47    26.87     0    ns  Fig.3 left
+tau_slow          -          CRT_wavg          0.49  1233.78    29.13     0    ns  Fig.3 left
+tau_slow          -          PMT_wavg          0.00  1423.19     6.13     1    ns  Fig.3 left
+tau_slow          -          PMT_wavg          0.01  1343.87    20.11     0    ns  Fig.3 left
+tau_slow          -          PMT_wavg          0.08  1296.60    11.02     0    ns  Fig.3 left
+tau_slow          -          PMT_wavg          0.17  1301.10    10.36     0    ns  Fig.3 left
+tau_slow          -          PMT_wavg          0.35  1245.95    25.06     0    ns  Fig.3 left
+tau_slow          -          PMT_wavg          0.48  1268.38     9.85     0    ns  Fig.3 left
+tau_slow          -          PMT_wavg          0.49  1264.04    12.30     0    ns  Fig.3 left
+tau_slow          -          PMT_wavg          0.55  1246.18    57.23     0    ns  Fig.3 left
+tau_slow          -          PMT_wavg          0.56  1241.81    30.49     0    ns  Fig.3 left
+tau_slow          -          driftscan_PMT     0.00  1399.23    26.42     0    ns  Fig.3 left
+tau_slow          -          driftscan_PMT     0.00  1389.89    29.51     0    ns  Fig.3 left
+tau_slow          -          driftscan_PMT     0.04  1297.97    27.46     0    ns  Fig.3 left
+tau_slow          -          driftscan_PMT     0.09  1285.98    26.01     0    ns  Fig.3 left
+tau_slow          -          driftscan_PMT     0.13  1287.85    26.95     0    ns  Fig.3 left
+tau_slow          -          driftscan_PMT     0.17  1278.39    28.73     0    ns  Fig.3 left
+tau_slow          -          driftscan_PMT     0.22  1272.01    27.73     0    ns  Fig.3 left
+tau_slow          -          driftscan_PMT     0.26  1261.84    29.69     0    ns  Fig.3 left
+tau_slow          -          driftscan_PMT     0.30  1262.01    31.48     0    ns  Fig.3 left
+tau_slow          -          driftscan_PMT     0.35  1261.84    27.25     0    ns  Fig.3 left
+tau_slow          -          driftscan_PMT     0.39  1252.06    28.18     0    ns  Fig.3 left
+tau_slow          -          driftscan_PMT     0.43  1241.68    28.75     0    ns  Fig.3 left
+tau_slow          -          driftscan_PMT     0.48  1256.94    27.73     0    ns  Fig.3 left
+tau_slow          -          driftscan_PMT     0.52  1252.05    27.57     0    ns  Fig.3 left
+tau_slow          -          driftscan_PMT     0.56  1205.01    34.33     0    ns  Fig.3 left
+
+Afast_over_Aslow  -          CRT_wavg          0.00  0.13368  0.00707     0     1  Fig.3 right
+Afast_over_Aslow  -          CRT_wavg          0.48  0.20654  0.01577     0     1  Fig.3 right
+Afast_over_Aslow  -          CRT_wavg          0.49  0.19922  0.01525     0     1  Fig.3 right
+Afast_over_Aslow  -          PMT_wavg          0.00  0.15181  0.00368     1     1  Fig.3 right
+Afast_over_Aslow  -          PMT_wavg          0.01  0.15991  0.01044     0     1  Fig.3 right
+Afast_over_Aslow  -          PMT_wavg          0.08  0.19943  0.00796     0     1  Fig.3 right
+Afast_over_Aslow  -          PMT_wavg          0.17  0.21520  0.00653     0     1  Fig.3 right
+Afast_over_Aslow  -          PMT_wavg          0.35  0.22561  0.01574     0     1  Fig.3 right
+Afast_over_Aslow  -          PMT_wavg          0.48  0.22462  0.00829     0     1  Fig.3 right
+Afast_over_Aslow  -          PMT_wavg          0.49  0.22290  0.01040     0     1  Fig.3 right
+Afast_over_Aslow  -          PMT_wavg          0.55  0.22379  0.04959     0     1  Fig.3 right
+Afast_over_Aslow  -          PMT_wavg          0.56  0.22550  0.02863     0     1  Fig.3 right
+Afast_over_Aslow  -          driftscan_PMT     0.00  0.14852  0.02440     0     1  Fig.3 right
+Afast_over_Aslow  -          driftscan_PMT     0.00  0.14586  0.01424     0     1  Fig.3 right
+Afast_over_Aslow  -          driftscan_PMT     0.04  0.17667  0.02325     0     1  Fig.3 right
+Afast_over_Aslow  -          driftscan_PMT     0.09  0.19610  0.01395     0     1  Fig.3 right
+Afast_over_Aslow  -          driftscan_PMT     0.13  0.21658  0.01445     0     1  Fig.3 right
+Afast_over_Aslow  -          driftscan_PMT     0.17  0.20683  0.02089     0     1  Fig.3 right
+Afast_over_Aslow  -          driftscan_PMT     0.22  0.21185  0.02040     0     1  Fig.3 right
+Afast_over_Aslow  -          driftscan_PMT     0.26  0.21563  0.02373     0     1  Fig.3 right
+Afast_over_Aslow  -          driftscan_PMT     0.30  0.21783  0.03352     0     1  Fig.3 right
+Afast_over_Aslow  -          driftscan_PMT     0.35  0.22519  0.01502     0     1  Fig.3 right
+Afast_over_Aslow  -          driftscan_PMT     0.39  0.23086  0.01621     0     1  Fig.3 right
+Afast_over_Aslow  -          driftscan_PMT     0.43  0.21916  0.02564     0     1  Fig.3 right
+Afast_over_Aslow  -          driftscan_PMT     0.48  0.23409  0.01703     0     1  Fig.3 right
+Afast_over_Aslow  -          driftscan_PMT     0.52  0.23516  0.01679     0     1  Fig.3 right
+Afast_over_Aslow  -          driftscan_PMT     0.56  0.22718  0.02823     0     1  Fig.3 right
+
+tau_int           -          CRT_wavg          0.00    47.27     3.68     0    ns  Fig.4 left
+tau_int           -          CRT_wavg          0.48    49.22     6.91     0    ns  Fig.4 left
+tau_int           -          CRT_wavg          0.49    48.47     6.78     0    ns  Fig.4 left
+tau_int           -          PMT_wavg          0.00    51.80     1.38     1    ns  Fig.4 left
+tau_int           -          PMT_wavg          0.01    47.98     3.98     0    ns  Fig.4 left
+tau_int           -          PMT_wavg          0.08    50.25     3.07     0    ns  Fig.4 left
+tau_int           -          PMT_wavg          0.17    55.64     2.95     0    ns  Fig.4 left
+tau_int           -          PMT_wavg          0.35    51.89     6.02     0    ns  Fig.4 left
+tau_int           -          PMT_wavg          0.48    52.80     3.20     0    ns  Fig.4 left
+tau_int           -          PMT_wavg          0.49    51.98     3.82     0    ns  Fig.4 left
+tau_int           -          PMT_wavg          0.55    50.90    23.10     0    ns  Fig.4 left
+tau_int           -          PMT_wavg          0.56    50.85    10.53     0    ns  Fig.4 left
+tau_int           -          driftscan_PMT     0.00    47.78     5.71     0    ns  Fig.4 left
+tau_int           -          driftscan_PMT     0.00    47.71     9.43     0    ns  Fig.4 left
+tau_int           -          driftscan_PMT     0.04    46.44     7.61     0    ns  Fig.4 left
+tau_int           -          driftscan_PMT     0.09    48.53     5.27     0    ns  Fig.4 left
+tau_int           -          driftscan_PMT     0.13    55.99     6.11     0    ns  Fig.4 left
+tau_int           -          driftscan_PMT     0.17    49.81     7.48     0    ns  Fig.4 left
+tau_int           -          driftscan_PMT     0.22    50.20     7.14     0    ns  Fig.4 left
+tau_int           -          driftscan_PMT     0.26    49.99     8.76     0    ns  Fig.4 left
+tau_int           -          driftscan_PMT     0.30    50.08    12.07     0    ns  Fig.4 left
+tau_int           -          driftscan_PMT     0.35    56.09     6.42     0    ns  Fig.4 left
+tau_int           -          driftscan_PMT     0.39    56.82     6.79     0    ns  Fig.4 left
+tau_int           -          driftscan_PMT     0.43    49.27     9.07     0    ns  Fig.4 left
+tau_int           -          driftscan_PMT     0.48    57.50     7.02     0    ns  Fig.4 left
+tau_int           -          driftscan_PMT     0.52    57.40     6.73     0    ns  Fig.4 left
+tau_int           -          driftscan_PMT     0.56    48.29     9.08     0    ns  Fig.4 left
+
+relA              slow       CRT_wavg          0.00  0.78307  0.01182     0     1  Fig.4 right, upper pad
+relA              slow       CRT_wavg          0.48  0.72455  0.01846     0     1  Fig.4 right, upper pad
+relA              slow       CRT_wavg          0.49  0.72715  0.01802     0     1  Fig.4 right, upper pad
+relA              slow       PMT_wavg          0.00  0.77384  0.01119     1     1  Fig.4 right, upper pad
+relA              slow       PMT_wavg          0.01  0.75918  0.01308     0     1  Fig.4 right, upper pad
+relA              slow       PMT_wavg          0.08  0.73366  0.01119     1     1  Fig.4 right, upper pad
+relA              slow       PMT_wavg          0.17  0.72657  0.01119     1     1  Fig.4 right, upper pad
+relA              slow       PMT_wavg          0.35  0.71317  0.01457     0     1  Fig.4 right, upper pad
+relA              slow       PMT_wavg          0.48  0.71469  0.01119     1     1  Fig.4 right, upper pad
+relA              slow       PMT_wavg          0.49  0.71446  0.01119     1     1  Fig.4 right, upper pad
+relA              slow       PMT_wavg          0.55  0.71068  0.03325     0     1  Fig.4 right, upper pad
+relA              slow       PMT_wavg          0.56  0.70948  0.02119     0     1  Fig.4 right, upper pad
+relA              slow       driftscan_PMT     0.00  0.76975  0.01436     0     1  Fig.4 right, upper pad
+relA              slow       driftscan_PMT     0.00  0.76888  0.02046     0     1  Fig.4 right, upper pad
+relA              slow       driftscan_PMT     0.04  0.74143  0.01939     0     1  Fig.4 right, upper pad
+relA              slow       driftscan_PMT     0.09  0.73151  0.01446     0     1  Fig.4 right, upper pad
+relA              slow       driftscan_PMT     0.13  0.72689  0.01397     0     1  Fig.4 right, upper pad
+relA              slow       driftscan_PMT     0.17  0.72372  0.01754     0     1  Fig.4 right, upper pad
+relA              slow       driftscan_PMT     0.22  0.72060  0.01706     0     1  Fig.4 right, upper pad
+relA              slow       driftscan_PMT     0.26  0.71757  0.01877     0     1  Fig.4 right, upper pad
+relA              slow       driftscan_PMT     0.30  0.71587  0.02446     0     1  Fig.4 right, upper pad
+relA              slow       driftscan_PMT     0.35  0.71771  0.01433     0     1  Fig.4 right, upper pad
+relA              slow       driftscan_PMT     0.39  0.71389  0.01503     0     1  Fig.4 right, upper pad
+relA              slow       driftscan_PMT     0.43  0.71387  0.01955     0     1  Fig.4 right, upper pad
+relA              slow       driftscan_PMT     0.48  0.71142  0.01507     0     1  Fig.4 right, upper pad
+relA              slow       driftscan_PMT     0.52  0.71171  0.01482     0     1  Fig.4 right, upper pad
+relA              slow       driftscan_PMT     0.56  0.70898  0.02105     0     1  Fig.4 right, upper pad
+
+relA              fast       CRT_wavg          0.00  0.10487  0.00799     1     1  Fig.4 right, lower pad
+relA              fast       CRT_wavg          0.48  0.14971  0.01142     0     1  Fig.4 right, lower pad
+relA              fast       CRT_wavg          0.49  0.14501  0.01112     0     1  Fig.4 right, lower pad
+relA              fast       PMT_wavg          0.00  0.11759  0.00799     1     1  Fig.4 right, lower pad
+relA              fast       PMT_wavg          0.01  0.12148  0.00799     1     1  Fig.4 right, lower pad
+relA              fast       PMT_wavg          0.08  0.14632  0.00799     1     1  Fig.4 right, lower pad
+relA              fast       PMT_wavg          0.17  0.15644  0.00799     1     1  Fig.4 right, lower pad
+relA              fast       PMT_wavg          0.35  0.16112  0.01130     0     1  Fig.4 right, lower pad
+relA              fast       PMT_wavg          0.48  0.16055  0.00799     1     1  Fig.4 right, lower pad
+relA              fast       PMT_wavg          0.49  0.15932  0.00799     1     1  Fig.4 right, lower pad
+relA              fast       PMT_wavg          0.55  0.15905  0.03566     0     1  Fig.4 right, lower pad
+relA              fast       PMT_wavg          0.56  0.15999  0.02061     0     1  Fig.4 right, lower pad
+relA              fast       driftscan_PMT     0.00  0.11420  0.01892     0     1  Fig.4 right, lower pad
+relA              fast       driftscan_PMT     0.00  0.11228  0.01104     0     1  Fig.4 right, lower pad
+relA              fast       driftscan_PMT     0.04  0.13100  0.01743     0     1  Fig.4 right, lower pad
+relA              fast       driftscan_PMT     0.09  0.14345  0.01032     0     1  Fig.4 right, lower pad
+relA              fast       driftscan_PMT     0.13  0.15744  0.01061     0     1  Fig.4 right, lower pad
+relA              fast       driftscan_PMT     0.17  0.14969  0.01532     0     1  Fig.4 right, lower pad
+relA              fast       driftscan_PMT     0.22  0.15266  0.01489     0     1  Fig.4 right, lower pad
+relA              fast       driftscan_PMT     0.26  0.15473  0.01726     0     1  Fig.4 right, lower pad
+relA              fast       driftscan_PMT     0.30  0.15594  0.02438     0     1  Fig.4 right, lower pad
+relA              fast       driftscan_PMT     0.35  0.16162  0.01091     0     1  Fig.4 right, lower pad
+relA              fast       driftscan_PMT     0.39  0.16481  0.01172     0     1  Fig.4 right, lower pad
+relA              fast       driftscan_PMT     0.43  0.15646  0.01856     0     1  Fig.4 right, lower pad
+relA              fast       driftscan_PMT     0.48  0.16654  0.01228     0     1  Fig.4 right, lower pad
+relA              fast       driftscan_PMT     0.52  0.16737  0.01211     0     1  Fig.4 right, lower pad
+relA              fast       driftscan_PMT     0.56  0.16107  0.02030     0     1  Fig.4 right, lower pad
+
+relA              int        CRT_wavg          0.00  0.11079  0.00799     1     1  Fig.4 right, lower pad
+relA              int        CRT_wavg          0.48  0.12494  0.00844     0     1  Fig.4 right, lower pad
+relA              int        CRT_wavg          0.49  0.12647  0.00839     0     1  Fig.4 right, lower pad
+relA              int        PMT_wavg          0.00  0.10891  0.00799     1     1  Fig.4 right, lower pad
+relA              int        PMT_wavg          0.01  0.11973  0.00799     1     1  Fig.4 right, lower pad
+relA              int        PMT_wavg          0.08  0.12116  0.00799     1     1  Fig.4 right, lower pad
+relA              int        PMT_wavg          0.17  0.11690  0.00799     1     1  Fig.4 right, lower pad
+relA              int        PMT_wavg          0.35  0.12569  0.00861     0     1  Fig.4 right, lower pad
+relA              int        PMT_wavg          0.48  0.12554  0.00799     1     1  Fig.4 right, lower pad
+relA              int        PMT_wavg          0.49  0.12658  0.00799     1     1  Fig.4 right, lower pad
+relA              int        PMT_wavg          0.55  0.13023  0.01496     0     1  Fig.4 right, lower pad
+relA              int        PMT_wavg          0.56  0.13049  0.01384     0     1  Fig.4 right, lower pad
+relA              int        driftscan_PMT     0.00  0.11795  0.00841     0     1  Fig.4 right, lower pad
+relA              int        driftscan_PMT     0.00  0.11690  0.01332     0     1  Fig.4 right, lower pad
+relA              int        driftscan_PMT     0.04  0.12754  0.01300     0     1  Fig.4 right, lower pad
+relA              int        driftscan_PMT     0.09  0.12500  0.00920     0     1  Fig.4 right, lower pad
+relA              int        driftscan_PMT     0.13  0.11564  0.00799     1     1  Fig.4 right, lower pad
+relA              int        driftscan_PMT     0.17  0.12655  0.01149     0     1  Fig.4 right, lower pad
+relA              int        driftscan_PMT     0.22  0.12671  0.01081     0     1  Fig.4 right, lower pad
+relA              int        driftscan_PMT     0.26  0.12767  0.01174     0     1  Fig.4 right, lower pad
+relA              int        driftscan_PMT     0.30  0.12816  0.01780     0     1  Fig.4 right, lower pad
+relA              int        driftscan_PMT     0.35  0.12063  0.00823     0     1  Fig.4 right, lower pad
+relA              int        driftscan_PMT     0.39  0.12126  0.00893     0     1  Fig.4 right, lower pad
+relA              int        driftscan_PMT     0.43  0.12964  0.01240     0     1  Fig.4 right, lower pad
+relA              int        driftscan_PMT     0.48  0.12200  0.00900     0     1  Fig.4 right, lower pad
+relA              int        driftscan_PMT     0.52  0.12089  0.00850     0     1  Fig.4 right, lower pad
+relA              int        driftscan_PMT     0.56  0.12992  0.01308     0     1  Fig.4 right, lower pad
